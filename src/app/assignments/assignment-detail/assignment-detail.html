@@ -1,0 +1,43 @@
+<!-- on affiche la valeur du signal assignmentTransmis -->
+<!-- ASTUCE : avec le as on peut garder une écriture compacte
+  pour accèder aux propriétés de l'objet reçu en tant que signal -->
+@if(assignmentAffiche(); as assignment) {
+    <mat-card appearance="outlined">
+        <mat-card-header>
+           <mat-card-title>Détails de l'assignment</mat-card-title>
+           <mat-card-subtitle>On pourra ajouter image etc.</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <p>Nom : {{assignment.nom}}</p>
+            <p>Date de rendu : {{assignment.dateDeRendu | date:'dd/MM/yyyy'}}</p>
+        </mat-card-content>
+
+        <mat-card-actions id="bottom">
+            <mat-checkbox 
+                [checked]="assignment.rendu"
+                (click)="onAssignmentRendu()"
+            >
+                Rendu
+            </mat-checkbox>
+
+            <a routerLink="edit">
+                <button 
+                    mat-stroked-button 
+                    color="primary"
+                    [disabled]="!isAdmin()"
+                >
+                    EDIT
+                </button>
+            </a>
+
+            <button 
+                mat-stroked-button 
+                color="warn"
+                (click)="onDeleteAssignment()"
+            >
+                DELETE
+            </button>
+        </mat-card-actions>
+    </mat-card>
+}
