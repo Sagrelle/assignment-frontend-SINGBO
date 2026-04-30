@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:8010/api/users';
+  private apiUrl = 'https://assignment-backend-singbo.onrender.com/api/users';
 
   constructor(private http: HttpClient) {}
 
