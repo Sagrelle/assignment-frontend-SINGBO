@@ -1,0 +1,118 @@
+/* BACKGROUND */
+.register-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #1565c0, #42a5f5);
+}
+
+/* CARD */
+.register-card {
+  width: 360px;
+  border-radius: 15px;
+  overflow: hidden;
+
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+.card-header {
+  background: linear-gradient(135deg, #1565c0, #1e88e5);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.card-header h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.card-header p {
+  font-size: 14px;
+  color: #e3f2fd;
+}
+
+/* BODY */
+.card-body {
+  padding: 25px;
+  text-align: center;
+}
+
+/* TITRE */
+.card-body h2 {
+  margin-bottom: 20px;
+  color: #1565c0;
+}
+
+/* INPUT */
+.input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  transition: 0.2s;
+}
+
+.input:focus {
+  border-color: #1565c0;
+  outline: none;
+  box-shadow: 0 0 5px rgba(21,101,192,0.4);
+}
+
+/* BOUTON PRINCIPAL */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+
+  background: #1565c0;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: #0d47a1;
+  transform: scale(1.03);
+}
+
+/* MESSAGE SUCCESS */
+.success {
+  color: green;
+  margin-top: 10px;
+}
+
+/* DIVIDER */
+.divider {
+  margin: 20px 0;
+  border-top: 1px solid #eee;
+}
+
+/* BOUTON SECONDAIRE */
+.btn-secondary {
+  border: 1px solid #1565c0;
+  background: transparent;
+  color: #1565c0;
+
+  padding: 8px 15px;
+  border-radius: 20px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #1565c0;
+  color: white;
+}

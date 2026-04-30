@@ -1,52 +1,206 @@
-table, tr, td, th {
-    border: 1px solid black;
-    border-collapse: collapse;
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+
+  color: #1976d2;
+
+  /* 🔥 CORRECTION IMPORTANTE */
+  line-height: 1.4;
+  padding-bottom: 5px;
+  margin-top: 10px;
 }
 
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 400px;
+  height: 400px;
+  background: rgba(33, 150, 243, 0.2);
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+/* HEADER */
+th {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* CELLULES */
 td {
-    padding: 5px;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
 }
 
+/* LIGNES */
+tr {
+  transition: 0.2s;
+}
+
+/* HOVER */
 tr:hover {
-    background-color : yellow;
-}
- 
-.rendu {
-    background-color : lightgreen;
-    color:blue;
+  background-color: #e3f2fd;
+  cursor: pointer;
 }
 
-.nonRendu {
-    background-color : lightcoral;
-    color:yellow;
-    border : 2px dashed red;
-}
-
+/* CONTAINER */
 .container {
-    display:flex;
-    flex-direction: column;
+  display:flex;
+  flex-direction: column;
 }
 
+/* BOUTON AJOUT */
 .ajoutBtn {
-    align-self: flex-end;
+  align-self: flex-end;
+  margin-bottom: 10px;
 }
 
+/* COLONNES */
 .mat-column-assignment-nom {
-    width:50%;
-  border-right: 1px solid currentColor;
-  padding-right: 24px;
+  width: 25%;
   text-align: left;
+  font-weight: 500;
 }
 
 .mat-column-assignment-dateDeRendu {
-    width:auto;
-  font-style: italic;
   text-align: center;
+  font-style: italic;
 }
 
+.mat-column-assignment-matiere {
+  text-align: center;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.mat-column-assignment-prof {
+  text-align: center;
+  color: #6a1b9a;
+}
 
 .mat-column-assignment-rendu {
   width: 100px;
   text-align: center;
   font-weight: bold;
 }
+
+.mat-column-assignment-actions {
+  text-align: center;
+  width: 120px;
+}
+
+/* 🔥 BOUTONS ACTION */
+button {
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.2);
+}
+
+/*  CARTE ASSIGNMENT */
+.assignment-card {
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* effet hover */
+.assignment-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+/* date */
+.card-header {
+  font-size: 13px;
+  color: #3ed4e7;
+  margin-bottom: 5px;
+}
+
+/* nom */
+.card-content h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* badge */
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ✔ rendu */
+.rendu {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+/* ❌ non rendu */
+.non-rendu {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* BONUS matière dans card */
+.matiere {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.prof-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prof-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+/* HEADER */
+.mat-header-row {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+}
+
+
+

@@ -1,41 +1,50 @@
 @if(assignementAffiche(); as assignment) {
-    <div class="container">
-    <h1>Edition de l'assignment {{assignment.nom}}</h1>
 
-    <form ngForm class="form" 
-          #formupdate 
-          (submit)="onSaveAssignment(); formupdate.reset();"
-    >
+<div class="edit-container">
 
-        <mat-form-field>
-            <input matInput 
-                name="assignment-name"
-                [ngModel]="nomDevoir()" 
-                (ngModelChange)="nomDevoir.set($event)"
-            >
-        </mat-form-field>
+  <h1 class="title">
+    ✏️ Modifier : <span>{{assignment.nom}}</span>
+  </h1>
 
-        <mat-form-field>
-            <input matInput 
-                    [matDatepicker]="picker" 
-                    placeholder="Edition de la date" 
-                    [ngModel]="dateDeRendu()" 
-                    (ngModelChange)="dateDeRendu.set($event)"
-                    name="date"
-            >
-            <mat-datepicker-toggle matSuffix 
-                                    [for]="picker"
-            >
-            </mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
-        <button mat-raised-button 
-                color="primary"
-                [disabled]="!dateDeRendu() || !nomDevoir()"
-        >
-        Sauver
-        </button>
-    </form>
+  <form ngForm 
+        class="edit-form"
+        #formupdate 
+        (submit)="onSaveAssignment(); formupdate.reset();">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom de l'étudiant</mat-label>
+      <input matInput 
+            name="assignment-name"
+            [ngModel]="nomDevoir()" 
+            (ngModelChange)="nomDevoir.set($event)">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date de rendu</mat-label>
+      <input matInput 
+            [matDatepicker]="picker"
+            name="date"
+            [ngModel]="dateDeRendu()" 
+            (ngModelChange)="dateDeRendu.set($event)">
+
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-stroked-button color="warn" routerLink="/">
+        Annuler
+      </button>
+
+      <button mat-raised-button 
+              color="primary"
+              [disabled]="!dateDeRendu() || !nomDevoir()">
+        💾 Sauvegarder
+      </button>
     </div>
-}
 
+  </form>
+
+</div>
+
+}

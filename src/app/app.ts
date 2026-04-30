@@ -10,11 +10,12 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { Assignments } from './assignments/assignments';
 import { AuthService } from './shared/auth.service';
 import { AssignmentsService } from './shared/assignments.service';
+import { provideRouter } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, MatButtonModule, MatIconModule, 
-    MatDividerModule, Assignments, RouterLink, MatSlideToggleModule,
+    MatDividerModule, MatSlideToggleModule,
     MatToolbarModule, MatSidenavModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
@@ -22,20 +23,19 @@ import { AssignmentsService } from './shared/assignments.service';
 export class App {
   titre = "Application de gestion des assignments !!!";
 
-  constructor(private authService: AuthService,
+  constructor(public authService: AuthService,
               private assignmentsService: AssignmentsService,
               private router: Router) {}
+            
 
-  login() {
-    // loggue / deloggue l'utilisateur
-    if(this.authService.isLoggedIn()) {
-      this.authService.logOut();
-      // et on revient à la page d'accueil après le logout
-      //this.router.navigate(['/home']);
-    } else {
-      this.authService.logIn();
-    }
+toggleLogin() {
+  if (this.authService.isLogged()) {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  } else {
+    this.router.navigate(['/login']);
   }
+}
 
   genererDonneesDeTest() {
     //this.assignmentsService.peuplerBD();

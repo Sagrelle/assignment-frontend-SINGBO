@@ -1,0 +1,38 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <!-- BIENVENUE -->
+    <div class="card-header">
+      <h1>Bienvenue sur SAGRE </h1>
+      <p>Gérez vos assignments facilement </p>
+    </div>
+
+    <!-- FORM -->
+    <div class="card-body">
+
+      <h2>Connexion</h2>
+    
+
+      <input [(ngModel)]="username" placeholder="Username" class="input">
+      <input [(ngModel)]="password" type="password" placeholder="Password" class="input">
+
+      <button (click)="login()" class="btn-login">
+        Se connecter
+      </button>
+
+      <p *ngIf="error" class="error">{{error}}</p>
+
+      <hr>
+
+      <p>Pas de compte ?</p>
+
+      <button routerLink="/register" class="btn-register">
+        S'inscrire
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

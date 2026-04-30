@@ -1,0 +1,35 @@
+<div class="register-container">
+
+  <div class="register-card">
+
+    <!-- 🔵 HEADER -->
+    <div class="card-header">
+      <h1>Créer un compte </h1>
+      <p>Rejoignez SAGRE </p>
+    </div>
+
+    <!-- 🔹 FORM -->
+    <div class="card-body">
+
+      <h2>Inscription</h2>
+
+      <input [(ngModel)]="username" placeholder="Username" class="input">
+      <input [(ngModel)]="password" type="password" placeholder="Password" class="input">
+
+      <button (click)="register()" class="btn-primary">
+        S'inscrire
+      </button>
+
+      <p *ngIf="message" class="success">{{message}}</p>
+
+      <div class="divider"></div>
+
+      <button routerLink="/login" class="btn-secondary">
+        Retour login
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

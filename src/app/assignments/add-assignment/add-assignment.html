@@ -1,39 +1,65 @@
-<h3>Ajout d'un Assignment (composant fils)</h3>
+<h3>Ajout d'un Assignment</h3>
 
-<form ngForm 
-      #assignmentForm
-      (submit)="onSubmit($event); assignmentForm.reset()"
-      class="form"
->
-    <mat-form-field>
-        <mat-label>Date de rendu</mat-label>
-            <!-- #docregion toggle -->
-            <input matInput 
-                   [matDatepicker]="picker" 
-                   placeholder = "Date de rendu"
-                   name="date"
-                   [ngModel]="dateDeRendu()" 
-                   (ngModelChange)="dateDeRendu.set($event)"
-            >
-            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-            <!-- #enddocregion toggle -->
+<mat-horizontal-stepper linear>
+
+  <!-- STEP 1 -->
+  <mat-step>
+    <ng-template matStepLabel>Informations</ng-template>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du devoir</mat-label>
+      <input matInput [(ngModel)]="nom" name="nom">
     </mat-form-field>
 
-    <mat-form-field>
-          <mat-label>Nom du devoir</mat-label>
-       <input matInput 
-              name="nomDevoir"
-              [ngModel]="nomDevoir()" 
-              (ngModelChange)="nomDevoir.set($event)"
-              placeholder="Nom du devoir à ajouter"
-        >
-   </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Date de rendu</mat-label>
+      <input matInput [matDatepicker]="picker" [(ngModel)]="date" name="date">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
 
-    <button mat-stroked-button 
-            color="primary"
-            [disabled]="!dateDeRendu() || !nomDevoir()"
-    >
-        Ajouter un Assignment
+    <button mat-button matStepperNext [disabled]="!nom || !date">
+      Suivant
     </button>
-</form>
+  </mat-step>
+
+  <!-- STEP 2 -->
+  <mat-step>
+    <ng-template matStepLabel>Matière & Prof</ng-template>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Matière</mat-label>
+      <input matInput [(ngModel)]="matiere" name="matiere">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Professeur</mat-label>
+      <input matInput [(ngModel)]="prof" name="prof">
+    </mat-form-field>
+
+    <div>
+      <button mat-button matStepperPrevious>Retour</button>
+      <button mat-button matStepperNext [disabled]="!matiere || !prof">
+        Suivant
+      </button>
+    </div>
+  </mat-step>
+
+  <!-- STEP 3 -->
+  <mat-step>
+    <ng-template matStepLabel>Validation</ng-template>
+
+    <p><strong>Nom :</strong> {{nom}}</p>
+    <p><strong>Date :</strong> {{date | date}}</p>
+    <p><strong>Matière :</strong> {{matiere}}</p>
+    <p><strong>Prof :</strong> {{prof}}</p>
+
+    <div>
+      <button mat-button matStepperPrevious>Retour</button>
+      <button mat-raised-button color="primary" (click)="onSubmit()">
+        Enregistrer
+      </button>
+    </div>
+  </mat-step>
+
+</mat-horizontal-stepper>

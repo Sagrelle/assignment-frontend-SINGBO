@@ -1,35 +1,41 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AuthService {
-  // indique si on est loggué / authentifié ou pas
-  loggedIn = false;
 
-  logIn() {
-    this.loggedIn = true;
-  }
+  private apiUrl = 'http://localhost:8010/api/users';
 
-  logOut() {
-    this.loggedIn = false;
-  }
+  constructor(private http: HttpClient) {}
 
-  isLoggedIn(): boolean {
-    return this.loggedIn;
-  }
-
-  isAdmin() {
-    // dans une vraie application, on aurait une logique plus complexe pour 
-    // déterminer si l'utilisateur est admin ou pas, par exemple en regardant 
-    // son rôle dans un token JWT, ou en faisant un appel HTTP vers le backend 
-    // pour récupérer les infos de l'utilisateur connecté.
-
-    // pour l'instant, on considère que si on est loggué, on est admin
-    let promesse = new Promise<boolean>((resolve, reject) => {
-      resolve(this.loggedIn);
+  logIn(username: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, {
+      username,
+      password
     });
-
-    return promesse; 
   }
+
+  register(username: string, password: string) {
+  return this.http.post(`${this.apiUrl}/register`, {
+    username,
+    password
+  });
+}
+
+  isLogged(): boolean {
+    return localStorage.getItem('user') !== null;
+  }
+
+ // ✅ AJOUTE ÇA EN BAS
+get loggedIn(): boolean {
+  return localStorage.getItem('user') !== null;
+}
+
+  logout() {
+    localStorage.removeItem('user');
+  }
+ 
 }

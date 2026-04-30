@@ -1,0 +1,69 @@
+<mat-toolbar color="primary">
+
+  <!-- GROUPE GAUCHE -->
+  <div class="left-section">
+
+    <!-- Menu -->
+    <!-- 🔥 BOUTON MENU FONCTIONNEL -->
+    <button mat-icon-button (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <!-- Icons -->
+    <button mat-icon-button class="favorite-btn">
+  <mat-icon>favorite</mat-icon>
+</button>
+
+    <button mat-icon-button (click)="share()">
+  <mat-icon>share</mat-icon>
+</button>
+
+    <!-- Titre -->
+    <span class="title">
+      <a routerLink="/home">
+        Application de gestion des assignments 
+      </a>
+    </span>
+
+  </div>
+
+  <!-- ESPACE -->
+  <span class="spacer"></span>
+
+  <!-- DROITE -->
+
+  <mat-slide-toggle
+    [checked]="authService.isLogged()"
+    color="accent"
+    (change)="toggleLogin()">
+
+    {{ authService.isLogged() ? 'Logout' : 'Login' }}
+
+  </mat-slide-toggle>
+
+</mat-toolbar>
+
+
+<mat-sidenav-container class="main-container">
+
+  <!-- MENU GAUCHE -->
+  <mat-sidenav #sidenav mode="side" opened class="menu-container">
+
+    <div class="menu">
+      <button mat-raised-button color="primary" routerLink="/home">Home</button>
+      <button mat-raised-button color="primary" (click)="genererDonneesDeTest()">Peupler BD</button>
+      <button mat-raised-button color="accent" routerLink="/add">Ajouter Assignment</button>
+      <button mat-raised-button color="accent" routerLink="/profile">Mon compte</button>
+    </div>
+
+  </mat-sidenav>
+
+
+  <!-- CONTENU -->
+  <mat-sidenav-content class="content-container">
+    <div class="content-card">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

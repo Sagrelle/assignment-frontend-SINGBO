@@ -9,25 +9,16 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 
 import { Router, RouterLink } from '@angular/router';
 
-import { Rendu } from '../shared/rendu';
-import { NonRendu } from '../shared/non-rendu';
-import { ImportantDirective } from '../shared/important.directive';
 import { Assignment } from './assignment.model';
-import { AssignmentDetail } from './assignment-detail/assignment-detail';
-import { AddAssignment } from './add-assignment/add-assignment';
 import { AssignmentsService } from '../shared/assignments.service';
+
 @Component({
   selector: 'app-assignments',
   imports: [
     MatDividerModule,
-    Rendu,
-    NonRendu,
-    ImportantDirective,
-    AssignmentDetail,
     MatListModule,
     MatButtonModule,
     CommonModule,
-    AddAssignment,
     RouterLink,
     MatTableModule,
     MatPaginatorModule
@@ -37,10 +28,11 @@ import { AssignmentsService } from '../shared/assignments.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Assignments implements OnInit {
+
   titre = 'Liste des Assignments';
   ajoutActive = signal(true);
 
-  // Pour la pagination
+  // PAGINATION
   page: number = 1;
   limit: number = 10;
   totalDocs: number = 0;
@@ -48,82 +40,92 @@ export class Assignments implements OnInit {
   pagingCounter: number = 1;
   hasPrevPage: boolean = false;
   hasNextPage: boolean = false;
-  prevPage:number = 1;
+  prevPage: number = 1;
   nextPage: number = 1;
 
-  // Pour la data table
-  displayedColumns: string[] = ['assignment-nom', 'assignment-dateDeRendu', 'assignment-rendu'];
+  // 🔥 TABLE COLONNES (MIS À JOUR)
+  displayedColumns: string[] = [
+    'assignment-nom',
+    'assignment-dateDeRendu',
+    'assignment-matiere',
+    'assignment-prof',
+    'assignment-rendu',
+    'assignment-actions'
+  ];
 
-
-  // un tableau avec une liste de devoirs (assignments en anglais)
+  // DATA
   assignments = signal<Assignment[]>([]);
 
-  constructor(private assignmentsService: AssignmentsService,
-              private router: Router) {}
+  // 🔥 LISTE DES PROFS (STATIQUE)
+getProfByName(nom: string) {
+  const map: any = {
+    "Sapphire Dunbavin": { nom: "Dupont Jean", photo: "prof1.jpg" },
+    "Shea Jerrems": { nom: "Kouassi Marie", photo: "prof2.jpg" },
+    "Dory Loade": { nom: "Traoré Issa", photo: "prof3.jpg" },
+    "Briggs Becconsall": { nom: "Konan Paul", photo: "prof4.jpg" },
+    "Rafaela Houseman": { nom: "Yao Aminata", photo: "prof5.jpg" },
+    "Shannah Board": { nom: "Bamba Moussa", photo: "prof6.jpg" },
+    "Jorge Huitt": { nom: "N'Guessan Claire", photo: "prof7.jpg" },
+    "Vernon Searle": { nom: "Ouattara Ibrahim", photo: "prof8.jpg" },
+    "Geno Hallad": { nom: "Coulibaly Fatou", photo: "prof9.jpg" },
+    "Brittaney Gresty": { nom: "Koffi Eric", photo: "prof10.jpg" }
+  };
 
-  // appelée à l'initialisation du composant
-  // avant de faire l'affichage
+  return map[nom] || { nom: "Prof inconnu", photo: "prof1.jpg" };
+}
+
+  constructor(
+    private assignmentsService: AssignmentsService,
+    private router: Router
+  ) {}
+
+  // INIT
   ngOnInit(): void {
     console.log('ngOnInit appelé !!!');
     this.getAssignments();
-   
-    /*
-    // appelées à l'initialisation du composant
-    // avant de faire l'affichage, on peut faire des traitements pour 
-    // préparer les données etc.
-
-    // Pour le moment, je m'en sers pour montre l'aspect "réactif" d'Angular : 
-    // après 3 secondes on va rendre le bouton enabled
-    setTimeout(() => {
-      this.ajoutActive.set(true);
-      console.log("Bouton d'ajout activé !!!");
-    }, 3000);
-
-    // et on va ajouter un devoir après 5 secondes
-    setTimeout(() => {
-      this.assignments.update(list => [
-        ...list,
-        {
-          nom: "NOUVEAU DEVOIR pour montrer la réactivité d'Angular !!!",
-          dateDeRendu: new Date("2026-04-30"),
-          rendu : false
-        }
-      ]);
-      console.log('Nouveau devoir ajouté !!!');
-    }, 5000);
-    */
   }
 
+  // GET DATA
   getAssignments() {
-     this.assignmentsService.getAssignmentsPagine(this.page, this.limit)
-    .subscribe((data) => {
-      this.totalDocs = data.totalDocs;
-      this.totalPages = data.totalPages;
-      this.pagingCounter = data.pagingCounter;
-      this.hasPrevPage = data.hasPrevPage;
-      this.hasNextPage = data.hasNextPage;
-      this.prevPage = data.prevPage;
-      this.nextPage = data.nextPage;
-      // on ne rentre ici que lorsque les données observables renvoyées
-      // par getAssignments() sont disponibles, c'est à dire quel'appel
-      // HTTP est terminé et que les données sont arrivées.
-      // C'est pour ça que c'est mieux de faire l'appel HTTP dans un service,
-      // et pas dans le composant, pour gérer l'asynchronicité de l'appel HTTP.
-      this.assignments.set(data.docs);
-    });
+    this.assignmentsService.getAssignmentsPagine(this.page, this.limit)
+      .subscribe((data) => {
+        this.totalDocs = data.totalDocs;
+        this.totalPages = data.totalPages;
+        this.pagingCounter = data.pagingCounter;
+        this.hasPrevPage = data.hasPrevPage;
+        this.hasNextPage = data.hasNextPage;
+        this.prevPage = data.prevPage;
+        this.nextPage = data.nextPage;
+
+        this.assignments.set(data.docs);
+      });
   }
 
-  // any = en typescript, c'est un type générique qui peut représenter
-  // n'importe quel type de données. Typiquement, on l'utilise lorsque
-  // le type de données n'est pas connu à l'avance ou peut varier.
-  getColor(assignment: any) {
-    if (assignment.rendu) {
-      return 'green';
-    } else {
-      return 'red';
+  // NAVIGATION TABLE
+  onRowClick(row: any) {
+    console.log("Row clicked : ", row);
+    this.router.navigate(['/assignments', row._id]);
+  }
+
+  // 🔥 EDIT
+  onEdit(assignment: any) {
+    console.log("Edit :", assignment);
+    this.router.navigate(['/assignments', assignment._id, 'edit']);
+  }
+
+  // 🔥 DELETE
+  onDelete(assignment: any) {
+    console.log("Delete :", assignment);
+
+    if (confirm("Supprimer cet assignment ?")) {
+      this.assignmentsService.deleteAssignment(assignment._id)
+        .subscribe(() => {
+          this.getAssignments(); // refresh
+        });
     }
   }
 
+  // PAGINATION
   premierePage() {
     this.page = 1;
     this.getAssignments();
@@ -153,18 +155,10 @@ export class Assignments implements OnInit {
     this.getAssignments();
   }
 
-  // Appelé par le composant Paginator de Angular Material quand on change 
-  // de page
   pageChange(event: any) {
     console.log("Page changed : ", event);
     this.limit = event.pageSize;
     this.page = event.pageIndex + 1;
     this.getAssignments();
-  }
-
-  // Pour gérer le click sur les lignes du tableau (tr)
-  onRowClick(row: any) {
-    console.log("Row clicked : ", row);
-    this.router.navigate(['/assignments', row._id]);
   }
 }

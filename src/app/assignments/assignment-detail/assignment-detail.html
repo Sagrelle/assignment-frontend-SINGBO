@@ -1,19 +1,57 @@
-<!-- on affiche la valeur du signal assignmentTransmis -->
-<!-- ASTUCE : avec le as on peut garder une écriture compacte
-  pour accèder aux propriétés de l'objet reçu en tant que signal -->
 @if(assignmentAffiche(); as assignment) {
+
     <mat-card appearance="outlined">
+
         <mat-card-header>
            <mat-card-title>Détails de l'assignment</mat-card-title>
-           <mat-card-subtitle>On pourra ajouter image etc.</mat-card-subtitle>
+           <mat-card-subtitle>Informations complètes</mat-card-subtitle>
         </mat-card-header>
 
         <mat-card-content>
-            <p>Nom : {{assignment.nom}}</p>
-            <p>Date de rendu : {{assignment.dateDeRendu | date:'dd/MM/yyyy'}}</p>
+
+            <p><strong>Nom :</strong> {{assignment.nom}}</p>
+
+            <p><strong>Date :</strong> 
+                {{assignment.dateDeRendu | date:'dd/MM/yyyy'}}
+            </p>
+
+            <p><strong>Note :</strong> 
+                {{assignment.note ?? 'Non noté'}} / 20
+            </p>
+
+            <p><strong>Remarques :</strong> 
+                {{assignment.remarques || 'Aucune'}}
+            </p>
+
+            <p><strong>Matière :</strong> 
+                {{assignment.matiere?.nom || 'Non définie'}}
+            </p>
+
+            <!-- IMAGE MATIERE -->
+            <img 
+                *ngIf="assignment.matiere?.image"
+                [src]="'http://localhost:8010/images/' + assignment.matiere?.image"
+                width="150"
+            >
+
+            <!-- PROF -->
+            <p *ngIf="assignment.matiere?.prof">
+                <strong>Prof :</strong> 
+                {{assignment.matiere?.prof?.nom}} 
+                {{assignment.matiere?.prof?.prenom}}
+            </p>
+
+            <!-- PHOTO PROF -->
+            <img 
+                *ngIf="assignment.matiere?.prof?.photo"
+                [src]="'http://localhost:8010/images/' + assignment.matiere?.prof?.photo"
+                width="120"
+            >
+
         </mat-card-content>
 
         <mat-card-actions id="bottom">
+
             <mat-checkbox 
                 [checked]="assignment.rendu"
                 (click)="onAssignmentRendu()"
@@ -38,6 +76,8 @@
             >
                 DELETE
             </button>
+
         </mat-card-actions>
+
     </mat-card>
 }

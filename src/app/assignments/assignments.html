@@ -1,126 +1,168 @@
-    <h2>{{titre}}</h2>
-    <ul>
-        <li>Page courante : {{page}} / {{totalPages}}</li>
-        <li>Nb assignements total : {{totalDocs}}</li>
-        <li>Nb assignments par page : 
-            <input type="range" min="1" max="100"
-                    value = {{limit}}
-                   (input)="changeNbAssignmentsParPage($event.target.value)"
-            > 
-            {{limit}}</li>
+<h2 class="page-title">
+   Liste des Assignments
+</h2>
 
-    </ul>
-    <button mat-flat-button color="primary" 
-            (click)="premierePage()"
-    >
-            Première page
-    </button>
-    &nbsp; &nbsp;
-    <button mat-flat-button color="primary" 
-            (click)="pagePrecedente()"
-    >
-            Page précédente
-    </button>
-    &nbsp; &nbsp;
-    <button mat-flat-button color="primary" 
-            (click)="pageSuivante()"
-    >
-            Page suivante
-    </button>
-    &nbsp; &nbsp;
-    <button mat-flat-button color="primary" 
-            (click)="dernierePage()"
-    >
-            Dernière page
-    </button>
+<ul>
+    <li>Page courante : {{page}} / {{totalPages}}</li>
+    <li>Nb assignements total : {{totalDocs}}</li>
+    <li>Nb assignments par page : 
+        <input type="range" min="1" max="100"
+                [value]="limit"
+               (input)="changeNbAssignmentsParPage($event.target.value)">
+        {{limit}}
+    </li>
+</ul>
 
-    <mat-paginator [length]="totalDocs"
-                   [pageSize]="limit"
-                   (page)="pageChange($event)"
-                   showFirstLastButtons = "true"
-                   [pageIndex]="page - 1"
-                   [pageSizeOptions]="[5, 10, 25, 100]"
-                   aria-label="Select page"
-        >
-    </mat-paginator>
+<button mat-flat-button color="primary" (click)="premierePage()">
+    Première page
+</button>
+&nbsp; &nbsp;
+<button mat-flat-button color="primary" (click)="pagePrecedente()">
+    Page précédente
+</button>
+&nbsp; &nbsp;
+<button mat-flat-button color="primary" (click)="pageSuivante()">
+    Page suivante
+</button>
+&nbsp; &nbsp;
+<button mat-flat-button color="primary" (click)="dernierePage()">
+    Dernière page
+</button>
 
-    <table mat-table 
-           [dataSource]="assignments()" class="mat-elevation-z8 demo-table"
-    >
- 
-        <!-- nom Column -->
-        <ng-container matColumnDef="assignment-nom">
-          <th mat-header-cell *matHeaderCellDef> Nom </th>
-          <td mat-cell *matCellDef="let element"> {{element.nom}} </td>
-        </ng-container>
+<mat-paginator
+    [length]="totalDocs"
+    [pageSize]="limit"
+    (page)="pageChange($event)"
+    showFirstLastButtons="true"
+    [pageIndex]="page - 1"
+    [pageSizeOptions]="[5, 10, 25, 100]">
+</mat-paginator>
 
-        <!-- dateDeRendu Column -->
-        <ng-container matColumnDef="assignment-dateDeRendu">
-            <th mat-header-cell *matHeaderCellDef> Date de rendu </th>
-            <td mat-cell *matCellDef="let element"> {{element.dateDeRendu | date:'dd/MM/yyyy'}} </td>
-        </ng-container>
+<!-- TABLE AMÉLIORÉE -->
+<table mat-table [dataSource]="assignments()" class="mat-elevation-z8 demo-table">
 
-  <!-- rendu Column -->
-  <ng-container matColumnDef="assignment-rendu">
-    <th mat-header-cell *matHeaderCellDef> Rendu ? </th>
-    <td mat-cell *matCellDef="let element"> {{element.rendu ? 'Oui' : 'Non'}} </td>
-  </ng-container>
+    <!-- NOM -->
+    <ng-container matColumnDef="assignment-nom">
+        <th mat-header-cell *matHeaderCellDef> Nom </th>
+        <td mat-cell *matCellDef="let element"> {{element.nom}} </td>
+    </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row 
-      *matRowDef="let row; columns: displayedColumns;"
-      (click)="onRowClick(row)"
-  >
-  </tr>
-</table>
-<mat-paginator [length]="totalDocs"
-                   [pageSize]="limit"
-                   (page)="pageChange($event)"
-                   showFirstLastButtons = "true"
-                   [pageIndex]="page - 1"
-                   [pageSizeOptions]="[5, 10, 25, 100]"
-                   aria-label="Select page"
-        >
-    </mat-paginator>
+    <!-- DATE -->
+    <ng-container matColumnDef="assignment-dateDeRendu">
+        <th mat-header-cell *matHeaderCellDef> Date </th>
+        <td mat-cell *matCellDef="let element">
+            {{element.dateDeRendu | date:'dd/MM/yyyy'}}
+        </td>
+    </ng-container>
 
+    <!-- MATIERE -->
+    <ng-container matColumnDef="assignment-matiere">
+        <th mat-header-cell *matHeaderCellDef> Matière </th>
+        <td mat-cell *matCellDef="let element">
+            {{element.matiere?.nom || element.matiere}}
+        </td>
+    </ng-container>
 
-    <mat-divider></mat-divider>
-    <mat-list></mat-list>
-    @for(a of assignments(); track a.nom) {
-        <h3 matList-subheader>{{a.dateDeRendu | date:'dd/MM/yyyy'}}</h3>
-        <a routerLink="/assignments/{{a._id}}">
-            <mat-list-item >
-                <div matListItemTitle>{{a.nom}}</div>
-                @if(a.rendu) {
-                    <p appRendu matListItemLine>A été rendu.
-                    </p>
-                } @else {
-                    <p appNonRendu matListItemLine>N'a pas été rendu.
-                    </p>
-                }
-            </mat-list-item>
-        </a> 
-        <mat-divider></mat-divider>
-    }
-<!--
-<h2 appImportant>Avec tableau</h2>
-<mat-divider></mat-divider>
-<table>
-    <tr>
-        <th>Nom</th>
-        <th>Date de rendu</th>
-        <th>Rendu ?</th>
+    <!-- PROF -->
+    <ng-container matColumnDef="assignment-prof">
+  <th mat-header-cell *matHeaderCellDef> Prof </th>
+
+  <td mat-cell *matCellDef="let element">
+
+    <div class="prof-cell">
+
+      <img 
+        [src]="'http://localhost:8010/images/' + getProfByName(element.nom).photo"
+        class="prof-img"
+      >
+
+      <span>
+        {{ getProfByName(element.nom).nom }}
+      </span>
+
+    </div>
+
+  </td>
+</ng-container>
+
+    <!-- RENDU -->
+    <ng-container matColumnDef="assignment-rendu">
+        <th mat-header-cell *matHeaderCellDef> Rendu </th>
+        <td mat-cell *matCellDef="let element">
+            {{element.rendu ? 'Oui' : 'Non'}}
+        </td>
+    </ng-container>
+
+    <!-- ACTIONS -->
+    <ng-container matColumnDef="assignment-actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+
+            <!-- EDIT -->
+            <button mat-icon-button color="primary"
+                    (click)="onEdit(element); $event.stopPropagation()">
+                ✏️
+            </button>
+
+            <!-- DELETE -->
+            <button mat-icon-button color="warn"
+                    (click)="onDelete(element); $event.stopPropagation()">
+                🗑️
+            </button>
+
+        </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row 
+        *matRowDef="let row; columns: displayedColumns;"
+        (click)="onRowClick(row)">
     </tr>
-    <tbody>
-@for(assignment of assignments(); track assignment.nom) {
-  <tr>
-    <td>{{assignment.nom}}</td>
-    <td>{{assignment.dateDeRendu}}</td>
-    <td>Rendu : {{assignment.rendu ? 'Oui' : 'Non'}}</td>
-    <mat-divider></mat-divider>
-  </tr>
-}
-</tbody>
+
 </table>
 
--->
+<mat-paginator
+    [length]="totalDocs"
+    [pageSize]="limit"
+    (page)="pageChange($event)"
+    showFirstLastButtons="true"
+    [pageIndex]="page - 1"
+    [pageSizeOptions]="[5, 10, 25, 100]">
+</mat-paginator>
+
+<mat-divider></mat-divider>
+
+<!-- 🔥 LISTE CARDS (inchangée mais stylée) -->
+<mat-list>
+
+    @for(a of assignments(); track a._id) {
+
+        <mat-card class="assignment-card" routerLink="/assignments/{{a._id}}">
+
+            <div class="card-header">
+                {{a.dateDeRendu | date:'dd/MM/yyyy'}}
+            </div>
+
+            <div class="card-content">
+                <h3>{{a.nom}}</h3>
+
+                <span 
+                    class="status"
+                    [ngClass]="a.rendu ? 'rendu' : 'non-rendu'">
+
+                    {{ a.rendu ? '✔ Rendu' : '✘ Non rendu' }}
+
+                </span>
+
+                <!-- BONUS -->
+                <p class="matiere">
+                    {{a.matiere?.nom || a.matiere}}
+                </p>
+
+            </div>
+
+        </mat-card>
+
+    }
+
+</mat-list>

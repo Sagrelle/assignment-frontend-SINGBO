@@ -1,0 +1,115 @@
+/* CONTAINER */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1565c0, #42a5f5);
+}
+
+/* CARD */
+.login-card {
+  width: 350px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+.card-header {
+  background: #1565c0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+/* BODY */
+.card-body {
+  padding: 20px;
+  text-align: center;
+}
+
+/* INPUT */
+.input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON LOGIN */
+.btn-login {
+  width: 100%;
+  padding: 10px;
+  background: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* BUTTON REGISTER */
+.btn-register {
+  margin-top: 10px;
+  border: 1px solid #1565c0;
+  background: transparent;
+  color: #1565c0;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* ERROR */
+.error {
+  color: red;
+}
+
+
+
+.btn-register {
+  border: 1px solid #1565c0;
+  background: transparent;
+  color: #1565c0;
+
+  padding: 8px 18px;
+  border-radius: 20px;
+
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  transition: 0.3s;
+}
+
+/* 🔥 effet hover général */
+.btn-register:hover {
+  background: #1565c0;
+  color: white;
+  box-shadow: 0 0 12px rgba(21, 101, 192, 0.6);
+}
+
+/* ✨ effet brillance */
+.btn-register::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+}
+
+/* animation au hover */
+.btn-register:hover::before {
+  left: 125%;
+  transition: 0.7s;
+}
