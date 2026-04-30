@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "startdev": "node scripts/generate-env.mjs && ng serve",
-    "start": "node scripts/generate-env.mjs && node server.js",
+    "start": "node server.js",
     "build": "node scripts/generate-env.mjs && ng build",
     "watch": "node scripts/generate-env.mjs && ng build --watch --configuration development",
     "test": "node scripts/generate-env.mjs && ng test",
@@ -42,7 +42,7 @@
     "@angular/cli": "^21.1.4",
     "@angular/compiler-cli": "^21.1.0",
     "@angular/material": "^21.1.4",
-    "dotenv": "^16.4.7",
+    "dotenv": "^16.6.1",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
